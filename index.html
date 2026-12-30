@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telegram Link</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex items-center justify-center p-4">
+
+  <main class="w-full max-w-sm bg-white rounded-3xl border border-slate-200 shadow-sm p-7 text-center space-y-5">
+    <!-- Telegram Icon -->
+    <div class="w-16 h-16 mx-auto rounded-2xl bg-[#229ED9] flex items-center justify-center text-white shadow-md">
+      <svg class="w-9 h-9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+      </svg>
+    </div>
+
+    <!-- ==========================================
+         EDIT YOUR TITLE & TELEGRAM LINK BELOW
+         ========================================== -->
+    <div class="space-y-1.5">
+      <h1 id="pageTitle" class="text-2xl font-bold tracking-tight text-slate-900">
+        អត់ទានមាន Link ថ្មីទេ លុះត្រា Telegram ចាស់ខូច
+      </h1>
+      <p id="displayUrl" class="text-sm font-mono text-slate-500 break-all"></p>
+    </div>
+
+    <a
+      id="tgLink"
+      href="https://t.me/+IdccnVAFfrxjM2E9"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold rounded-2xl bg-[#229ED9] hover:bg-[#1a8bc2] text-white shadow-sm transition"
+    >
+      <i data-lucide="send" class="w-4 h-4"></i>
+      Open Telegram
+    </a>
+    <!-- ========================================== -->
+
+    <div class="grid grid-cols-2 gap-2.5">
+      <button
+        id="copyBtn"
+        type="button"
+        class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-medium rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 transition"
+      >
+        <i data-lucide="copy" class="w-4 h-4"></i>
+        Copy Link
+      </button>
+      <a
+        id="shareBtn"
+        href="https://t.me/share/url"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-medium rounded-xl bg-sky-50 hover:bg-sky-100 text-[#146694] transition"
+      >
+        <i data-lucide="share-2" class="w-4 h-4"></i>
+        Share
+      </a>
+    </div>
+  </main>
+
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-slate-900 text-white text-sm font-medium shadow-lg">
+    Link copied
+  </div>
+
+  <script>
+    const titleEl = document.getElementById('pageTitle');
+    const linkEl = document.getElementById('tgLink');
+    const displayUrlEl = document.getElementById('displayUrl');
+    const shareBtn = document.getElementById('shareBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const toastEl = document.getElementById('toast');
+
+    const title = titleEl.textContent.trim();
+    const url = linkEl.getAttribute('href').trim();
+
+    document.title = title;
+    displayUrlEl.textContent = url.replace(/^https?:\/\//i, '');
+    shareBtn.href = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`;
+
+    let timer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove('hidden');
+      clearTimeout(timer);
+      timer = setTimeout(() => toastEl.classList.add('hidden'), 1800);
+    }
+
+    copyBtn.addEventListener('click', () => {
+      const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Link copied');
+        } catch (e) {
+          showToast('Copy failed');
+        }
+        document.body.removeChild(ta);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast('Link copied'), fallback);
+      } else {
+        fallback();
+      }
+    });
+
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
